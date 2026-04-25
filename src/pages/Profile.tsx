@@ -1,292 +1,484 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Camera, Pencil, Check, X, MapPin, Trash2, Key } from 'lucide-react';
-import toast from 'react-hot-toast';
-import { useAutoSave } from '../hooks/useAutoSave';
+import { useState, useEffect } from 'react';
 import { useAuth } from '../contexts/AuthContext';
-import { Card } from '../components/ui/Card';
-import { Button } from '../components/ui/Button';
+import { useTheme } from '../contexts/ThemeContext';
+import { 
+  User, 
+  Mail, 
+  Phone, 
+  MapPin, 
+  Award, 
+  Clock, 
+  CheckCircle,
+  Edit2,
+  Save,
+  X,
+  Plus,
+  Trash2,
+  Moon,
+  Sun,
+  Bell,
+  Shield,
+  LogOut,
+  Camera
+} from 'lucide-react';
+import toast from 'react-hot-toast';
 
 export function Profile() {
-  const { user } = useAuth();
-  const [activeTab, setActiveTab] = useState('Overview');
-  const [isEditingName, setIsEditingName] = useState(false);
-  const [name, setName] = useState(user?.name || 'User');
-  const [skills, setSkills] = useState(user?.skills || []);
-  const [isAvailable, setIsAvailable] = useState(user?.isAvailable ?? true);
-  const { value: bio, setValue: setBio, status: saveStatus } = useAutoSave('Passionate volunteer ready to help when disasters strike. Certified in advanced first aid and CPR.');
+  const { user, updateUser, changePassword, logout } = useAuth();
+  const { darkMode, toggleDarkMode } = useTheme();
   
-  const [currentPassword, setCurrentPassword] = useState('');
-  const [newPassword, setNewPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
+  const [isEditing, setIsEditing] = useState(false);
+  const [activeTab, setActiveTab] = useState('overview');
+  const [formData, setFormData] = useState({
+    fullName: '',
+    phone: '',
+    address: '',
+    bio: ''
+  });
+  const [skills, setSkills] = useState<string[]>([]);
+  const [newSkill, setNewSkill] = useState('');
+  const [isAvailable, setIsAvailable] = useState(true);
+  const [showPasswordModal, setShowPasswordModal] = useState(false);
+  const [passwordData, setPasswordData] = useState({
+    current: '',
+    new: '',
+    confirm: ''
+  });
 
-  const tabs = ['Overview', 'Skills', 'Settings'];
+  const availableSkills = [
+    'First Aid', 'CPR', 'Medical', 'Fire Fighting', 
+    'Search & Rescue', 'Logistics', 'Communication', 'Driving'
+  ];
 
-  const removeSkill = (skillToRemove: string) => {
-    setSkills(skills.filter(s => s !== skillToRemove));
+  useEffect(() => {
+    if (user) {
+      setFormData({
+        fullName: user.name || '',
+        phone: user.phone || '',
+        address: user.address || '',
+        bio: user.bio || ''
+      });
+      setSkills(user.skills || []);
+      setIsAvailable(user.isAvailable ?? true);
+    }
+  }, [user]);
+
+  const handleSave = () => {
+    updateUser({
+      ...user,
+      name: formData.fullName,
+      phone: formData.phone,
+      address: formData.address,
+      bio: formData.bio,
+      skills: skills,
+      isAvailable: isAvailable
+    });
+    setIsEditing(false);
+    toast.success('Profile updated successfully!');
   };
 
+  const addSkill = () => {
+    if (newSkill && !skills.includes(newSkill)) {
+      setSkills([...skills, newSkill]);
+      setNewSkill('');
+      toast.success(`${newSkill} added to your skills`);
+    }
+  };
+
+  const removeSkill = (skill: string) => {
+    setSkills(skills.filter(s => s !== skill));
+    toast.success(`${skill} removed from your skills`);
+  };
+
+  const handlePasswordChange = () => {
+    if (passwordData.new !== passwordData.confirm) {
+      toast.error('New passwords do not match');
+      return;
+    }
+    if (passwordData.new.length < 6) {
+      toast.error('Password must be at least 6 characters');
+      return;
+    }
+    changePassword(passwordData.current, passwordData.new);
+    setShowPasswordModal(false);
+    setPasswordData({ current: '', new: '', confirm: '' });
+  };
+
+  // Stats data
+  const stats = {
+    tasksCompleted: 24,
+    hoursVolunteered: 156,
+    rating: 4.8,
+    rank: 3
+  };
+
+  // Activity data
+  const activities = [
+    { id: 1, action: 'Completed "Medical Supply" task', date: '2 hours ago', type: 'task' },
+    { id: 2, action: 'Joined as volunteer', date: '2 days ago', type: 'join' },
+    { id: 3, action: 'Earned "First Aid Expert" badge', date: '3 days ago', type: 'badge' },
+    { id: 4, action: 'Assigned to "Food Distribution"', date: '1 week ago', type: 'assignment' }
+  ];
+
   return (
-    <div className="flex flex-col h-full relative min-h-screen pb-24 animate-in fade-in duration-500">
-      
-      {/* Cover Section */}
-      <div className="relative h-64 md:h-80 w-full rounded-3xl overflow-hidden mb-20 group">
-        <div className="absolute inset-0 bg-gradient-to-br from-primary-start/40 via-[#0F172A] to-secondary-start/40 animate-blob mix-blend-overlay"></div>
-        <div className="absolute inset-0 bg-[#0F172A]/50 backdrop-blur-sm"></div>
+    <div className="max-w-6xl mx-auto space-y-6">
+      {/* Cover Photo & Avatar */}
+      <div className="relative">
+        <div className="h-48 rounded-2xl bg-gradient-to-r from-purple-500/20 via-pink-500/20 to-indigo-500/20 overflow-hidden">
+          <div className="absolute inset-0 bg-black/20"></div>
+        </div>
         
-        {/* Avatar */}
-        <div className="absolute -bottom-16 left-8 md:left-12 flex items-end space-x-6 z-20">
-          <div className="relative group/avatar cursor-pointer">
-            <div className="w-32 h-32 rounded-full border-4 border-[#0F172A] bg-gradient-to-tr from-primary-start to-secondary-start p-[2px] shadow-2xl">
-              <div className="w-full h-full rounded-full bg-[#0F172A] flex items-center justify-center text-4xl font-bold text-gray-900 dark:text-white overflow-hidden relative">
-                {name.charAt(0)}
-                <div className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover/avatar:opacity-100 transition-opacity backdrop-blur-sm">
-                  <Camera className="text-gray-900 dark:text-white" size={24} />
-                </div>
-              </div>
+        <div className="absolute -bottom-12 left-6">
+          <div className="relative">
+            <div className="w-28 h-28 rounded-2xl bg-gradient-to-r from-purple-500 to-indigo-500 flex items-center justify-center shadow-xl border-4 border-white/20">
+              <span className="text-4xl font-bold text-white">
+                {user?.name?.charAt(0) || 'A'}
+              </span>
             </div>
-            <div className="absolute bottom-2 right-2 w-4 h-4 bg-green-500 border-2 border-[#0F172A] rounded-full"></div>
+            <button className="absolute bottom-0 right-0 p-1.5 rounded-full bg-white/10 backdrop-blur border border-white/20 hover:bg-white/20 transition-all">
+              <Camera size={14} className="text-white" />
+            </button>
           </div>
+        </div>
+
+        {/* Edit Button */}
+        <div className="absolute top-4 right-4">
+          {!isEditing ? (
+            <button
+              onClick={() => setIsEditing(true)}
+              className="px-4 py-2 rounded-xl bg-white/10 backdrop-blur border border-white/20 
+                       text-white hover:bg-white/20 transition-all flex items-center gap-2"
+            >
+              <Edit2 size={16} />
+              Edit Profile
+            </button>
+          ) : (
+            <div className="flex gap-2">
+              <button
+                onClick={() => setIsEditing(false)}
+                className="px-4 py-2 rounded-xl bg-white/10 backdrop-blur border border-white/20 
+                         text-white hover:bg-white/20 transition-all flex items-center gap-2"
+              >
+                <X size={16} />
+                Cancel
+              </button>
+              <button
+                onClick={handleSave}
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-500 
+                         text-white hover:shadow-lg transition-all flex items-center gap-2"
+              >
+                <Save size={16} />
+                Save Changes
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
-      <div className="px-8 md:px-12 flex flex-col md:flex-row justify-between items-start md:items-end mb-8 -mt-8 relative z-10">
-        <div className="ml-0 md:ml-40 mt-16 md:mt-0">
-          <div className="flex items-center space-x-3">
-            {isEditingName ? (
-              <div className="flex items-center space-x-2">
-                <input 
-                  autoFocus
-                  className="glass-input py-1 px-3 text-2xl font-bold text-slate-900 dark:text-white w-64"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  onBlur={() => setIsEditingName(false)}
-                  onKeyDown={(e) => e.key === 'Enter' && setIsEditingName(false)}
-                />
-              </div>
-            ) : (
-              <h1 className="text-3xl font-bold text-slate-900 dark:text-white flex items-center group/name">
-                {name}
-                <button onClick={() => setIsEditingName(true)} className="ml-3 opacity-0 group-hover/name:opacity-100 transition-opacity text-slate-400 dark:text-white/40 hover:text-slate-800 dark:hover:text-gray-900 dark:text-white">
-                  <Pencil size={18} />
-                </button>
-              </h1>
-            )}
-          </div>
-          <p className="text-slate-500 dark:text-white/60 mt-1">{user?.email || 'email@example.com'} • Member since Jan 2026</p>
-        </div>
-      </div>
-
-      {/* Premium Tabs */}
-      <div className="flex space-x-2 px-4 md:px-12 mb-8 overflow-x-auto scrollbar-hide">
-        {tabs.map((tab) => (
-          <button
-            key={tab}
-            onClick={() => setActiveTab(tab)}
-            className={`relative px-6 py-2.5 rounded-xl text-sm font-medium transition-colors ${activeTab === tab ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-white/60 hover:text-slate-900 dark:hover:text-gray-900 dark:text-white hover:bg-slate-100 dark:hover:bg-white shadow-sm dark:bg-white/5'}`}
-          >
-            {activeTab === tab && (
-              <motion.div
-                layoutId="profile-active-tab"
-                className="absolute inset-0 bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/20 rounded-xl"
-                initial={false}
-                transition={{ type: "spring", stiffness: 300, damping: 30 }}
+      {/* Profile Info */}
+      <div className="pt-16 px-6">
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+          <div>
+            {isEditing ? (
+              <input
+                type="text"
+                value={formData.fullName}
+                onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
+                className="text-2xl font-bold bg-white/10 border border-white/20 rounded-lg px-3 py-1 text-white"
               />
+            ) : (
+              <h1 className="text-2xl font-bold dark:text-white text-gray-900">{formData.fullName}</h1>
             )}
-            <span className="relative z-10">{tab}</span>
-          </button>
-        ))}
+            <div className="flex items-center gap-2 mt-1">
+              <Mail size={14} className="dark:text-white/40 text-gray-500" />
+              <span className="dark:text-white/60 text-gray-500 text-sm">{user?.email}</span>
+            </div>
+          </div>
+          
+          {/* Availability Toggle */}
+          <div className="flex items-center gap-3 px-4 py-2 rounded-xl bg-white/5 backdrop-blur border border-white/10">
+            <div className={`w-2 h-2 rounded-full ${isAvailable ? 'bg-green-500 animate-pulse' : 'bg-red-500'}`}></div>
+            <span className="dark:text-white/80 text-gray-700 text-sm">Available for tasks</span>
+            <button
+              onClick={() => setIsAvailable(!isAvailable)}
+              className={`relative w-12 h-6 rounded-full transition-all duration-300 ${
+                isAvailable ? 'bg-green-500' : 'bg-gray-500'
+              }`}
+            >
+              <div className={`absolute top-1 w-4 h-4 rounded-full bg-white transition-all duration-300 ${
+                isAvailable ? 'left-7' : 'left-1'
+              }`}></div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* Tabs */}
+      <div className="px-6 border-b border-white/10">
+        <div className="flex gap-6">
+          {['overview', 'skills', 'activity', 'settings'].map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`pb-3 px-1 capitalize transition-all relative ${
+                activeTab === tab 
+                  ? 'text-purple-400' 
+                  : 'dark:text-white/60 text-gray-500 hover:text-white/80'
+              }`}
+            >
+              {tab}
+              {activeTab === tab && (
+                <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full"></div>
+              )}
+            </button>
+          ))}
+        </div>
       </div>
 
       {/* Tab Content */}
-      <div className="px-4 md:px-12 flex-1">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={activeTab}
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -10 }}
-            transition={{ duration: 0.2 }}
-          >
-            {activeTab === 'Overview' && (
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="md:col-span-2 space-y-6">
-                  {/* Bio Auto-save */}
-                  <Card className="relative">
-                    <div className="flex justify-between items-center mb-4">
-                      <h3 className="text-lg font-bold text-slate-900 dark:text-white">About Me</h3>
-                      <div className="text-xs font-medium text-slate-400 dark:text-white/40 flex items-center space-x-1 h-5">
-                        {saveStatus === 'saving' && <span className="animate-pulse">Saving...</span>}
-                        {saveStatus === 'saved' && <span className="text-green-500 dark:text-green-400 flex items-center"><Check size={12} className="mr-1"/> Saved</span>}
-                      </div>
-                    </div>
-                    <textarea 
-                      className="w-full bg-transparent border-none text-gray-700 dark:text-white/80 focus:ring-0 resize-none min-h-[120px] placeholder-white/20 outline-none"
-                      value={bio}
-                      onChange={(e) => setBio(e.target.value)}
-                      placeholder="Write a short bio about yourself..."
-                    />
-                  </Card>
-
-                  <div className="grid grid-cols-3 gap-4">
-                    <Card className="text-center p-4">
-                      <div className="text-2xl font-bold text-gradient mb-1">24</div>
-                      <div className="text-xs text-gray-500 dark:text-white/60 uppercase tracking-wider">Tasks Done</div>
-                    </Card>
-                    <Card className="text-center p-4">
-                      <div className="text-2xl font-bold text-gradient-secondary mb-1">156</div>
-                      <div className="text-xs text-gray-500 dark:text-white/60 uppercase tracking-wider">Hours</div>
-                    </Card>
-                    <Card className="text-center p-4">
-                      <div className="text-2xl font-bold text-yellow-400 mb-1">4.8⭐</div>
-                      <div className="text-xs text-gray-500 dark:text-white/60 uppercase tracking-wider">Rating</div>
-                    </Card>
-                  </div>
+      <div className="px-6 pb-6">
+        {/* Overview Tab */}
+        {activeTab === 'overview' && (
+          <div className="space-y-6">
+            {/* Stats Grid */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+              {[
+                { icon: CheckCircle, label: 'Tasks Completed', value: stats.tasksCompleted, color: 'text-green-500' },
+                { icon: Clock, label: 'Hours Volunteered', value: stats.hoursVolunteered, color: 'text-blue-500' },
+                { icon: Award, label: 'Rating', value: `${stats.rating} ⭐`, color: 'text-yellow-500' },
+                { icon: Award, label: 'Rank', value: `#${stats.rank}`, color: 'text-purple-500' }
+              ].map((stat, idx) => (
+                <div key={idx} className="p-4 rounded-xl bg-white/5 backdrop-blur border border-white/10 text-center">
+                  <stat.icon className={`w-6 h-6 ${stat.color} mx-auto mb-2`} />
+                  <div className="text-2xl font-bold dark:text-white text-gray-900">{stat.value}</div>
+                  <div className="text-xs dark:text-white/40 text-gray-500">{stat.label}</div>
                 </div>
+              ))}
+            </div>
 
-                <div className="space-y-6">
-                  {/* Availability Toggle */}
-                  <Card className="flex items-center justify-between p-6">
-                    <div>
-                      <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1">Availability</h3>
-                      <p className="text-sm text-slate-500 dark:text-white/60">Ready for dispatch</p>
-                    </div>
-                    <button 
-                      onClick={() => setIsAvailable(!isAvailable)}
-                      className={`relative w-14 h-8 rounded-full transition-colors duration-300 focus:outline-none ${isAvailable ? 'bg-green-500' : 'bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/20'}`}
-                    >
-                      <motion.div 
-                        className="absolute top-1 bottom-1 w-6 h-6 bg-white rounded-full shadow-md"
-                        animate={{ left: isAvailable ? '32px' : '4px' }}
-                        transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                      />
-                    </button>
-                  </Card>
+            {/* Bio Section */}
+            <div className="p-4 rounded-xl bg-white/5 backdrop-blur border border-white/10">
+              <h3 className="font-semibold dark:text-white text-gray-900 mb-2">About Me</h3>
+              {isEditing ? (
+                <textarea
+                  value={formData.bio}
+                  onChange={(e) => setFormData({ ...formData, bio: e.target.value })}
+                  placeholder="Tell us about yourself..."
+                  rows={3}
+                  className="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white placeholder-white/40 resize-none"
+                />
+              ) : (
+                <p className="dark:text-white/60 text-gray-600">
+                  {formData.bio || 'No bio added yet. Click Edit Profile to add one.'}
+                </p>
+              )}
+            </div>
 
-                  {/* Location Preview */}
-                  <Card className="p-0 overflow-hidden">
-                    <div className="p-4 border-b border-gray-200 dark:border-white/10">
-                      <h3 className="text-lg font-bold text-gray-900 dark:text-white flex items-center"><MapPin size={18} className="mr-2 text-primary-start"/> Base Location</h3>
-                    </div>
-                    <div className="h-48 w-full bg-[#0F172A] relative overflow-hidden">
-                      <div className="absolute inset-0 opacity-40 bg-[url('https://cartodb-basemaps-a.global.ssl.fastly.net/dark_all/13/2411/3080.png')] bg-cover bg-center"></div>
-                      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 p-2 bg-primary-start/20 rounded-full shadow-[0_0_30px_rgba(99,102,241,0.5)]">
-                         <div className="w-4 h-4 bg-primary-start rounded-full border-2 border-white"></div>
-                      </div>
-                    </div>
-                  </Card>
-                </div>
+            {/* Location */}
+            <div className="p-4 rounded-xl bg-white/5 backdrop-blur border border-white/10">
+              <h3 className="font-semibold dark:text-white text-gray-900 mb-2 flex items-center gap-2">
+                <MapPin size={16} className="text-purple-400" />
+                Location
+              </h3>
+              {isEditing ? (
+                <input
+                  type="text"
+                  value={formData.address}
+                  onChange={(e) => setFormData({ ...formData, address: e.target.value })}
+                  placeholder="Your address"
+                  className="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white placeholder-white/40"
+                />
+              ) : (
+                <p className="dark:text-white/60 text-gray-600">{formData.address || 'No location set'}</p>
+              )}
+            </div>
+
+            {/* Contact */}
+            <div className="p-4 rounded-xl bg-white/5 backdrop-blur border border-white/10">
+              <h3 className="font-semibold dark:text-white text-gray-900 mb-2 flex items-center gap-2">
+                <Phone size={16} className="text-purple-400" />
+                Contact
+              </h3>
+              {isEditing ? (
+                <input
+                  type="tel"
+                  value={formData.phone}
+                  onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
+                  placeholder="Phone number"
+                  className="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white placeholder-white/40"
+                />
+              ) : (
+                <p className="dark:text-white/60 text-gray-600">{formData.phone || 'No phone number added'}</p>
+              )}
+            </div>
+          </div>
+        )}
+
+        {/* Skills Tab */}
+        {activeTab === 'skills' && (
+          <div className="space-y-6">
+            <div className="p-4 rounded-xl bg-white/5 backdrop-blur border border-white/10">
+              <h3 className="font-semibold dark:text-white text-gray-900 mb-4">Your Skills</h3>
+              <div className="flex flex-wrap gap-2 mb-4">
+                {skills.map((skill) => (
+                  <span key={skill} className="px-3 py-1 rounded-full bg-purple-500/20 border border-purple-500/30 text-purple-400 text-sm flex items-center gap-2">
+                    {skill}
+                    {isEditing && (
+                      <button onClick={() => removeSkill(skill)} className="hover:text-red-400">
+                        <X size={14} />
+                      </button>
+                    )}
+                  </span>
+                ))}
+                {skills.length === 0 && (
+                  <p className="dark:text-white/40 text-gray-500 text-sm">No skills added yet</p>
+                )}
               </div>
-            )}
-
-            {activeTab === 'Skills' && (
-              <div className="space-y-8">
-                <Card>
-                  <div className="flex justify-between items-center mb-6">
-                    <h3 className="text-lg font-bold text-slate-900 dark:text-white">Current Skills</h3>
-                    <Button variant="glass" className="py-1.5 text-sm">Add Skill</Button>
-                  </div>
-                  <div className="flex flex-wrap gap-3">
-                    {skills.map(skill => (
-                      <div key={skill} className="group relative bg-gradient-to-r from-primary-start/20 to-secondary-start/20 border border-gray-200 dark:border-white/10 px-4 py-2 rounded-full flex items-center space-x-2 transition-all hover:pr-10 overflow-hidden">
-                        <span className="text-gray-900 dark:text-white text-sm font-medium">{skill}</span>
-                        <button 
-                          onClick={() => removeSkill(skill)}
-                          className="absolute right-2 opacity-0 group-hover:opacity-100 p-1 bg-gray-100 dark:bg-white/10 hover:bg-red-500/50 rounded-full text-gray-900 dark:text-white transition-all"
-                        >
-                          <X size={12} />
-                        </button>
-                      </div>
+              
+              {isEditing && (
+                <div className="flex gap-2 mt-4">
+                  <select
+                    value={newSkill}
+                    onChange={(e) => setNewSkill(e.target.value)}
+                    className="flex-1 bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white"
+                  >
+                    <option value="">Select a skill...</option>
+                    {availableSkills.filter(s => !skills.includes(s)).map(skill => (
+                      <option key={skill} value={skill}>{skill}</option>
                     ))}
-                  </div>
-                </Card>
-
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {skills.map((skill, i) => (
-                    <Card key={`${skill}-slider`} className="p-6">
-                      <div className="flex justify-between text-sm mb-4">
-                        <span className="font-bold text-gray-900 dark:text-white">{skill} Experience</span>
-                        <span className="text-primary-start font-medium">{i === 0 ? 'Expert' : 'Intermediate'}</span>
-                      </div>
-                      <div className="h-2 w-full bg-gray-100 dark:bg-white/10 rounded-full overflow-hidden">
-                        <motion.div 
-                          initial={{ width: 0 }}
-                          animate={{ width: i === 0 ? '90%' : '50%' }}
-                          transition={{ duration: 1, delay: i * 0.1 }}
-                          className="h-full bg-gradient-to-r from-primary-start to-secondary-start rounded-full"
-                        />
-                      </div>
-                    </Card>
-                  ))}
+                  </select>
+                  <button
+                    onClick={addSkill}
+                    disabled={!newSkill}
+                    className="px-4 py-2 rounded-lg bg-gradient-to-r from-purple-500 to-indigo-500 text-white hover:shadow-lg disabled:opacity-50"
+                  >
+                    <Plus size={20} />
+                  </button>
                 </div>
+              )}
+            </div>
+
+            <div className="p-4 rounded-xl bg-white/5 backdrop-blur border border-white/10">
+              <h3 className="font-semibold dark:text-white text-gray-900 mb-4">Recommended Skills</h3>
+              <div className="flex flex-wrap gap-2">
+                {availableSkills.filter(s => !skills.includes(s)).slice(0, 6).map(skill => (
+                  <span key={skill} className="px-3 py-1 rounded-full bg-white/10 border border-white/10 dark:text-white/60 text-gray-600 text-sm">
+                    {skill}
+                  </span>
+                ))}
               </div>
-            )}
+            </div>
+          </div>
+        )}
 
-            {activeTab === 'Settings' && (
-              <div className="max-w-2xl space-y-6">
-                <Card>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-6 flex items-center">
-                    <Key size={20} className="mr-2 text-primary-start" />
-                    Security
-                  </h3>
-                  <form className="space-y-4" onSubmit={(e) => {
-                    e.preventDefault();
-                    if (newPassword !== confirmPassword) {
-                      toast.error("Passwords do not match");
-                      return;
-                    }
-                    toast.success('Password updated successfully');
-                    setCurrentPassword('');
-                    setNewPassword('');
-                    setConfirmPassword('');
-                  }}>
-                    <div className="space-y-2">
-                      <label className="text-sm font-medium text-slate-700 dark:text-white/80 ml-1">Current Password</label>
-                      <input type="password" value={currentPassword} onChange={e => setCurrentPassword(e.target.value)} className="glass-input w-full" required />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-sm font-medium text-slate-700 dark:text-white/80 ml-1">New Password</label>
-                      <input type="password" value={newPassword} onChange={e => setNewPassword(e.target.value)} className="glass-input w-full" required minLength={8} />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="text-sm font-medium text-slate-700 dark:text-white/80 ml-1">Confirm New Password</label>
-                      <input type="password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} className="glass-input w-full" required />
-                    </div>
-                    <div className="pt-2">
-                      <Button type="submit" variant="primary" className="w-full sm:w-auto">Update Password</Button>
-                    </div>
-                  </form>
-                </Card>
-
-                <Card>
-                  <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-6">Notification Preferences</h3>
-                  <div className="space-y-6">
-                    {['Email Notifications', 'SMS Alerts', 'Push Notifications'].map((pref, i) => (
-                      <div key={pref} className="flex items-center justify-between">
-                        <div>
-                          <p className="text-slate-900 dark:text-white font-medium">{pref}</p>
-                          <p className="text-slate-500 dark:text-white/40 text-sm">Receive updates via {pref.split(' ')[0].toLowerCase()}</p>
-                        </div>
-                        <button className={`relative w-12 h-6 rounded-full transition-colors duration-300 focus:outline-none ${i !== 1 ? 'bg-primary-start' : 'bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/20'}`}>
-                          <div className={`absolute top-1 bottom-1 w-4 h-4 bg-white rounded-full shadow-md transition-all ${i !== 1 ? 'left-[26px]' : 'left-[4px]'}`} />
-                        </button>
-                      </div>
-                    ))}
-                  </div>
-                </Card>
-
-                <Card className="border-red-500/30 bg-red-500/5">
-                  <h3 className="text-lg font-bold text-red-400 mb-2">Danger Zone</h3>
-                  <p className="text-gray-500 dark:text-white/60 text-sm mb-6">Once you delete your account, there is no going back. Please be certain.</p>
-                  <Button variant="glass" className="border-red-500/50 text-red-400 hover:bg-red-500/20 w-full md:w-auto">
-                    <Trash2 size={16} className="inline mr-2 -mt-1" /> Delete Account
-                  </Button>
-                </Card>
+        {/* Activity Tab */}
+        {activeTab === 'activity' && (
+          <div className="space-y-3">
+            {activities.map((activity) => (
+              <div key={activity.id} className="p-4 rounded-xl bg-white/5 backdrop-blur border border-white/10 flex items-center justify-between">
+                <div>
+                  <p className="dark:text-white text-gray-900">{activity.action}</p>
+                  <p className="text-xs dark:text-white/40 text-gray-500 mt-1">{activity.date}</p>
+                </div>
+                <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></div>
               </div>
-            )}
-          </motion.div>
-        </AnimatePresence>
+            ))}
+          </div>
+        )}
+
+        {/* Settings Tab */}
+        {activeTab === 'settings' && (
+          <div className="space-y-4">
+            <div className="p-4 rounded-xl bg-white/5 backdrop-blur border border-white/10">
+              <h3 className="font-semibold dark:text-white text-gray-900 mb-4">Appearance</h3>
+              <button
+                onClick={toggleDarkMode}
+                className="flex items-center justify-between w-full p-3 rounded-lg bg-white/10 border border-white/20"
+              >
+                <div className="flex items-center gap-3">
+                  {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+                  <span className="dark:text-white text-gray-900">{darkMode ? 'Light Mode' : 'Dark Mode'}</span>
+                </div>
+                <span className="text-xs dark:text-white/40 text-gray-500">Click to toggle</span>
+              </button>
+            </div>
+
+            <div className="p-4 rounded-xl bg-white/5 backdrop-blur border border-white/10">
+              <h3 className="font-semibold dark:text-white text-gray-900 mb-4">Security</h3>
+              <button
+                onClick={() => setShowPasswordModal(true)}
+                className="flex items-center justify-between w-full p-3 rounded-lg bg-white/10 border border-white/20 hover:bg-white/20 transition-all"
+              >
+                <div className="flex items-center gap-3">
+                  <Shield size={20} />
+                  <span className="dark:text-white text-gray-900">Change Password</span>
+                </div>
+                <span className="text-xs dark:text-white/40 text-gray-500">Click to update</span>
+              </button>
+            </div>
+
+            <div className="p-4 rounded-xl bg-white/5 backdrop-blur border border-red-500/30">
+              <h3 className="font-semibold text-red-400 mb-4">Danger Zone</h3>
+              <button
+                onClick={logout}
+                className="flex items-center justify-between w-full p-3 rounded-lg bg-red-500/10 border border-red-500/30 hover:bg-red-500/20 transition-all"
+              >
+                <div className="flex items-center gap-3">
+                  <LogOut size={20} className="text-red-400" />
+                  <span className="text-red-400">Logout</span>
+                </div>
+                <span className="text-xs text-red-400/60">Sign out of your account</span>
+              </button>
+            </div>
+          </div>
+        )}
       </div>
+
+      {/* Change Password Modal */}
+      {showPasswordModal && (
+        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
+          <div className="max-w-md w-full p-6 rounded-2xl bg-gray-900 border border-white/10">
+            <h2 className="text-xl font-bold text-white mb-4">Change Password</h2>
+            <div className="space-y-4">
+              <input
+                type="password"
+                placeholder="Current Password"
+                value={passwordData.current}
+                onChange={(e) => setPasswordData({ ...passwordData, current: e.target.value })}
+                className="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white placeholder-white/40"
+              />
+              <input
+                type="password"
+                placeholder="New Password (min 6 characters)"
+                value={passwordData.new}
+                onChange={(e) => setPasswordData({ ...passwordData, new: e.target.value })}
+                className="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white placeholder-white/40"
+              />
+              <input
+                type="password"
+                placeholder="Confirm New Password"
+                value={passwordData.confirm}
+                onChange={(e) => setPasswordData({ ...passwordData, confirm: e.target.value })}
+                className="w-full bg-white/10 border border-white/20 rounded-lg px-3 py-2 text-white placeholder-white/40"
+              />
+            </div>
+            <div className="flex gap-3 mt-6">
+              <button
+                onClick={() => setShowPasswordModal(false)}
+                className="flex-1 px-4 py-2 rounded-xl bg-white/10 border border-white/20 text-white"
+              >
+                Cancel
+              </button>
+              <button
+                onClick={handlePasswordChange}
+                className="flex-1 px-4 py-2 rounded-xl bg-gradient-to-r from-purple-500 to-indigo-500 text-white"
+              >
+                Update Password
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

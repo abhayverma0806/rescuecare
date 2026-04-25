@@ -2,40 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
-@layer base {
-  body {
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+@layer components {
+  .glass-card {
+    @apply bg-white/80 dark:bg-white/5 backdrop-blur-xl border border-slate-200 dark:border-white/10 shadow-lg dark:shadow-none rounded-2xl transition-all duration-300 text-slate-800 dark:text-white/90;
   }
-}
+  
+  .glass-input {
+    @apply bg-slate-100 dark:bg-white/5 border border-slate-300 dark:border-white/10 px-4 py-3 text-slate-800 dark:text-white placeholder-slate-400 dark:placeholder-white/30 focus:outline-none focus:ring-2 focus:ring-primary-start rounded-xl transition-all duration-300;
+  }
 
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-primary-start to-primary-end;
+  }
+  
+  .text-gradient-secondary {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-secondary-start to-secondary-end;
+  }
+  
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
 
-::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.05);
-  border-radius: 10px;
-}
+  @keyframes toast-progress {
+    0% { width: 100%; }
+    100% { width: 0%; }
+  }
 
-.dark ::-webkit-scrollbar-track {
-  background: rgba(255, 255, 255, 0.05);
-}
+  .skeleton {
+    @apply relative overflow-hidden bg-slate-200 dark:bg-white/5 border border-slate-300 dark:border-white/10 rounded-xl;
+  }
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-slate-100 dark:via-white/10 to-transparent animate-[shimmer_1.5s_infinite];
+  }
+  @keyframes shimmer {
+    100% { transform: translateX(100%); }
+  }
 
-::-webkit-scrollbar-thumb {
-  background: rgba(0, 0, 0, 0.2);
-  border-radius: 10px;
-}
-
-.dark ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.2);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(0, 0, 0, 0.3);
-}
-
-.dark ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.3);
+  /* Accessibility focus ring */
+  *:focus-visible {
+    @apply outline-none ring-2 ring-primary-start ring-offset-2 ring-offset-slate-50 dark:ring-offset-[#0F172A] z-50;
+  }
 }

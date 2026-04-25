@@ -1,99 +1,85 @@
-import { NavLink } from "react-router-dom";
-import { LayoutDashboard, ClipboardList, UserCheck, User, Shield, LogOut } from "lucide-react";
-import { useAuth } from "../../contexts/AuthContext";
+import React from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
+import { LayoutDashboard, CheckSquare, ListTodo, UserCircle, ShieldAlert, Activity, LogOut } from 'lucide-react';
+import { mockUser } from '../../mockData';
+
+const navItems = [
+  { icon: LayoutDashboard, path: '/dashboard', label: 'Dashboard' },
+  { icon: ListTodo, path: '/tasks', label: 'Tasks Board' },
+  { icon: CheckSquare, path: '/my-tasks', label: 'My Tasks' },
+  { icon: UserCircle, path: '/profile', label: 'Profile' },
+  { icon: ShieldAlert, path: '/admin', label: 'Admin Panel' },
+];
 
 export function Sidebar() {
-  const { user, logout } = useAuth();
+  const navigate = useNavigate();
 
-  const navItems = [
-    { to: "/dashboard", icon: LayoutDashboard, label: "Dashboard" },
-    { to: "/tasks", icon: ClipboardList, label: "Tasks" },
-    { to: "/my-tasks", icon: UserCheck, label: "My Tasks" },
-    { to: "/profile", icon: User, label: "Profile" },
-  ];
-
-  const adminItems = [
-    { to: "/admin", icon: Shield, label: "Admin" },
-  ];
+  const handleLogout = () => {
+    // In a real app, clear auth context/tokens here
+    navigate('/');
+  };
 
   return (
-    <aside className="fixed left-0 top-0 h-full w-64 bg-white/80 dark:bg-white/5 backdrop-blur-xl border-r border-gray-200 dark:border-white/10 z-30">
-      <div className="flex flex-col h-full">
-        {/* Logo */}
-        <div className="p-6 border-b border-gray-200 dark:border-white/10">
-          <h1 className="text-xl font-bold bg-gradient-to-r from-purple-600 to-indigo-600 dark:from-purple-400 dark:to-indigo-400 bg-clip-text text-transparent">
-            RescueCore
-          </h1>
+    <div className="w-64 h-full glass-card border-r border-slate-200 dark:border-white/10 flex flex-col z-40 bg-white/80 dark:bg-[#0F172A]/80 backdrop-blur-xl transition-colors duration-300">
+      {/* Logo Area */}
+      <div className="h-20 flex items-center px-6 border-b border-slate-200 dark:border-white/10 transition-colors duration-300">
+        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-primary-start to-secondary-start flex items-center justify-center mr-3 shadow-[0_0_20px_rgba(99,102,241,0.4)]">
+          <Activity size={24} className="text-white" />
         </div>
+        <h1 className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-primary-start to-secondary-start">
+          RescueCore
+        </h1>
+      </div>
 
-        {/* Navigation */}
-        <nav className="flex-1 p-4 space-y-2">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              className={({ isActive }) =>
-                `flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 ${
-                  isActive
-                    ? "bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400"
-                    : "text-gray-600 dark:text-white/60 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-gray-900 dark:hover:text-white"
-                }`
-              }
-            >
-              <item.icon size={20} />
-              <span>{item.label}</span>
-            </NavLink>
-          ))}
-
-          {user?.isAdmin && (
-            <>
-              <div className="h-px bg-gray-200 dark:bg-white/10 my-4" />
-              {adminItems.map((item) => (
-                <NavLink
-                  key={item.to}
-                  to={item.to}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 ${
-                      isActive
-                        ? "bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-400"
-                        : "text-gray-600 dark:text-white/60 hover:bg-gray-100 dark:hover:bg-white/10 hover:text-gray-900 dark:hover:text-white"
-                    }`
-                  }
-                >
-                  <item.icon size={20} />
-                  <span>{item.label}</span>
-                </NavLink>
-              ))}
-            </>
-          )}
-        </nav>
-
-        {/* Logout Button */}
-        <div className="p-4 border-t border-gray-200 dark:border-white/10">
-          <button
-            onClick={logout}
-            className="flex items-center gap-3 w-full px-4 py-3 rounded-xl text-red-600 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-500/10 transition-all duration-300"
+      {/* Navigation Links */}
+      <div className="flex-1 overflow-y-auto py-6 px-4 space-y-2">
+        <div className="text-xs font-bold text-slate-400 dark:text-white/40 uppercase tracking-wider mb-4 px-2 transition-colors duration-300">Navigation</div>
+        {navItems.map(item => (
+          <NavLink
+            key={item.path}
+            to={item.path}
+            className={({ isActive }) => 
+              `flex items-center space-x-3 px-4 py-3 rounded-xl transition-all duration-300 group ${
+                isActive 
+                ? 'bg-gradient-to-r from-primary-start/20 to-primary-start/5 border border-primary-start/30 text-slate-900 dark:text-white shadow-[inset_0_1px_1px_rgba(255,255,255,0.1)]' 
+                : 'text-slate-500 dark:text-white/60 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5 border border-transparent'
+              }`
+            }
           >
-            <LogOut size={20} />
-            <span className="text-sm">Logout</span>
-          </button>
-        </div>
+            {({ isActive }) => (
+              <>
+                <item.icon size={20} className={isActive ? 'text-primary-start' : 'text-slate-400 dark:text-white/40 group-hover:text-slate-600 dark:group-hover:text-white/80 transition-colors'} />
+                <span className="font-medium">{item.label}</span>
+              </>
+            )}
+          </NavLink>
+        ))}
+      </div>
 
-        {/* User Info */}
-        <div className="p-4 border-t border-gray-200 dark:border-white/10">
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-r from-purple-500 to-indigo-500 flex items-center justify-center">
-              <span className="text-white font-semibold">
-                {user?.name?.charAt(0) || "A"}
-              </span>
-            </div>
-            <div className="flex-1">
-              <p className="text-gray-900 dark:text-white text-sm font-medium truncate">{user?.name || "Abhay Verma"}</p>
-              <p className="text-gray-500 dark:text-white/40 text-xs truncate">{user?.email || "user@example.com"}</p>
-            </div>
+      {/* User Profile Area */}
+      <div className="p-4 border-t border-slate-200 dark:border-white/10 transition-colors duration-300 space-y-2">
+        <div className="flex items-center space-x-3 px-4 py-3 glass-card rounded-xl hover:bg-slate-50 dark:hover:bg-white/10 transition-colors cursor-pointer border border-transparent dark:border-white/5 shadow-none">
+          <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-primary-start to-secondary-start p-[2px]">
+             <div className="w-full h-full rounded-full bg-slate-50 dark:bg-[#0F172A] flex items-center justify-center text-sm font-bold text-slate-800 dark:text-white transition-colors duration-300">
+               {mockUser.name.charAt(0)}
+             </div>
+          </div>
+          <div className="flex-1 overflow-hidden">
+            <h4 className="text-sm font-bold text-slate-800 dark:text-white truncate transition-colors duration-300">{mockUser.name}</h4>
+            <p className="text-xs text-slate-500 dark:text-white/40 truncate transition-colors duration-300">{mockUser.role}</p>
           </div>
         </div>
+
+        <button
+          onClick={handleLogout}
+          className="flex items-center gap-3 w-full px-4 py-3 rounded-xl 
+                     text-red-500 dark:text-red-400 hover:bg-red-500/10 transition-all duration-300
+                     hover:text-red-600 dark:hover:text-red-300 font-medium"
+        >
+          <LogOut size={20} />
+          <span className="text-sm">Logout</span>
+        </button>
       </div>
-    </aside>
+    </div>
   );
 }

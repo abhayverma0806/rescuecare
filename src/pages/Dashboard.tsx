@@ -6,10 +6,9 @@ import { DashboardMap } from '../components/dashboard/DashboardMap';
 import { ActivityFeed } from '../components/dashboard/ActivityFeed';
 import { RecommendedTasks } from '../components/dashboard/RecommendedTasks';
 import { Leaderboard } from '../components/dashboard/Leaderboard';
-import { useAuth } from '../contexts/AuthContext';
+import { mockUser } from '../mockData';
 
 export function Dashboard() {
-  const { user } = useAuth();
   const currentDate = new Date().toLocaleDateString('en-US', { 
     weekday: 'long', month: 'long', day: 'numeric' 
   });
@@ -20,7 +19,7 @@ export function Dashboard() {
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center">
         <div>
           <h1 className="text-3xl font-bold flex items-center space-x-3">
-            <span className="text-gradient">Welcome back, {user?.name || 'User'}</span>
+            <span className="text-gradient">Welcome back, {mockUser.name}</span>
             <motion.div
               animate={{ rotate: [0, 14, -8, 14, -4, 10, 0] }}
               transition={{ duration: 2.5, repeat: Infinity, repeatDelay: 5 }}

@@ -36,7 +36,7 @@ export function CreateTaskModal({ isOpen, onClose, onSubmit }: any) {
         >
           <div className="sticky top-0 bg-white/80 dark:bg-[#0F172A]/80 backdrop-blur-xl border-b border-slate-200 dark:border-white/10 p-6 flex justify-between items-center z-20">
             <h2 className="text-2xl font-bold text-gradient">Create New Task</h2>
-            <button type="button" onClick={onClose} className="p-2 glass-card hover:bg-slate-100 dark:hover:bg-gray-100 dark:bg-white/10 rounded-full text-slate-500 dark:text-white/60 hover:text-slate-800 dark:hover:text-gray-900 dark:text-white transition-colors">
+            <button type="button" onClick={onClose} className="p-2 glass-card hover:bg-slate-100 dark:hover:bg-white/10 rounded-full text-slate-500 dark:text-white/60 hover:text-slate-800 dark:hover:text-white transition-colors">
               <X size={20} />
             </button>
           </div>
@@ -58,7 +58,7 @@ export function CreateTaskModal({ isOpen, onClose, onSubmit }: any) {
                 <label className="text-sm font-medium text-slate-800 dark:text-white/90 ml-1">Urgency Level</label>
                 <div className="grid grid-cols-2 gap-2">
                   {['critical', 'high', 'medium', 'low'].map(u => (
-                    <button key={u} type="button" className={`py-2 px-3 rounded-lg text-sm font-medium capitalize border border-slate-200 dark:border-white/10 ${u === 'critical' ? 'bg-red-500/20 text-red-500 dark:text-red-400 border-red-500/50' : 'glass-card text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-gray-900 dark:text-white hover:bg-slate-100 dark:hover:bg-gray-100 dark:bg-white/10'}`}>
+                    <button key={u} type="button" className={`py-2 px-3 rounded-lg text-sm font-medium capitalize border border-slate-200 dark:border-white/10 ${u === 'critical' ? 'bg-red-500/20 text-red-500 dark:text-red-400 border-red-500/50' : 'glass-card text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10'}`}>
                       {u}
                     </button>
                   ))}

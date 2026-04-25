@@ -29,7 +29,7 @@ export function TaskDetailModal({ task, isOpen, onClose, onAssign }: any) {
               </span>
               <h2 className="text-2xl font-bold text-slate-900 dark:text-white">{task.title}</h2>
             </div>
-            <button onClick={onClose} className="p-2 glass-card hover:bg-slate-100 dark:hover:bg-gray-100 dark:bg-white/10 rounded-full text-slate-500 dark:text-white/60 hover:text-slate-800 dark:hover:text-gray-900 dark:text-white transition-colors">
+            <button onClick={onClose} className="p-2 glass-card hover:bg-slate-100 dark:hover:bg-white/10 rounded-full text-slate-500 dark:text-white/60 hover:text-slate-800 dark:hover:text-white transition-colors">
               <X size={20} />
             </button>
           </div>
@@ -68,7 +68,7 @@ export function TaskDetailModal({ task, isOpen, onClose, onAssign }: any) {
               <div className="space-y-4 relative before:absolute before:inset-0 before:ml-2 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-slate-300 dark:before:via-white/10 before:to-transparent">
                 
                 <div className="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
-                  <div className="flex items-center justify-center w-4 h-4 rounded-full border border-slate-300 dark:border-white/50 bg-white dark:bg-[#0F172A] text-slate-400 dark:text-white/50 group-[.is-active]:border-primary-start group-[.is-active]:bg-primary-start group-[.is-active]:text-gray-900 dark:text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
+                  <div className="flex items-center justify-center w-4 h-4 rounded-full border border-slate-300 dark:border-white/50 bg-white dark:bg-[#0F172A] text-slate-400 dark:text-white/50 group-[.is-active]:border-primary-start group-[.is-active]:bg-primary-start group-[.is-active]:text-white shadow shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2">
                   </div>
                   <div className="w-[calc(100%-2rem)] md:w-[calc(50%-1.5rem)] p-3 rounded-lg border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/5 shadow">
                     <div className="flex items-center justify-between space-x-2 mb-1">
