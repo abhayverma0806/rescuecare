@@ -37,7 +37,7 @@ export function ActivityFeed() {
               key={activity.id}
               initial={{ opacity: 0, x: -20, height: 0 }}
               animate={{ opacity: 1, x: 0, height: 'auto' }}
-              className="flex space-x-4 p-3 rounded-xl hover:bg-white/5 transition-colors border border-transparent hover:border-white/10"
+              className="flex space-x-4 p-3 rounded-xl hover:bg-white shadow-sm dark:bg-white/5 transition-colors border border-transparent hover:border-gray-200 dark:border-white/10"
             >
               <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-primary-start to-secondary-start p-[1px] flex-shrink-0">
                 <div className="w-full h-full rounded-full bg-slate-50 dark:bg-[#0F172A] flex items-center justify-center text-sm font-bold text-slate-900 dark:text-white">

@@ -62,9 +62,9 @@ export function DashboardMap() {
           {mockVolunteers.map(vol => (
             <Marker key={`vol-${vol.id}`} position={[vol.lat, vol.lng]} icon={volunteerIcon}>
               <Popup className="glass-popup">
-                <div className="text-white p-1">
+                <div className="text-gray-900 dark:text-white p-1">
                   <h4 className="font-bold text-lg mb-1 text-gradient">{vol.name}</h4>
-                  <p className="text-white/60 text-sm mb-3">Skill: {vol.skill}</p>
+                  <p className="text-gray-500 dark:text-white/60 text-sm mb-3">Skill: {vol.skill}</p>
                   <Button variant="primary" className="w-full py-1.5 text-sm">View Details</Button>
                 </div>
               </Popup>
@@ -78,9 +78,9 @@ export function DashboardMap() {
               icon={task.status === 'open' ? openTaskIcon : inProgressTaskIcon}
             >
               <Popup className="glass-popup">
-                <div className="text-white p-1">
+                <div className="text-gray-900 dark:text-white p-1">
                   <h4 className="font-bold text-lg mb-1 text-gradient-secondary">{task.title}</h4>
-                  <p className="text-white/60 text-sm mb-3 uppercase tracking-wider">Status: {task.status.replace('_', ' ')}</p>
+                  <p className="text-gray-500 dark:text-white/60 text-sm mb-3 uppercase tracking-wider">Status: {task.status.replace('_', ' ')}</p>
                   <Button variant="secondary" className="w-full py-1.5 text-sm">View Details</Button>
                 </div>
               </Popup>

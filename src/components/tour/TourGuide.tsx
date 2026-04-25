@@ -135,7 +135,7 @@ export function TourGuide() {
         >
           <div className="flex justify-between items-start mb-3">
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">{step.title}</h3>
-            <button onClick={stopTour} className="text-slate-400 hover:text-slate-900 dark:hover:text-white transition-colors">
+            <button onClick={stopTour} className="text-slate-400 hover:text-slate-900 dark:hover:text-gray-900 dark:text-white transition-colors">
               <X size={18} />
             </button>
           </div>

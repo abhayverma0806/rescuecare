@@ -1,8 +1,8 @@
 export const mockUser = {
   id: "user-1",
-  name: "Alex Johnson",
+  name: "Demo User",
   role: "Lead Coordinator",
-  email: "alex.j@rescuecore.org",
+  email: "demo@rescuecore.org",
   skills: ["Logistics", "First Aid", "Communication"],
   isAvailable: true,
   isAdmin: false
