@@ -27,7 +27,7 @@ export function StatCard({ title, value, suffix = '', icon, iconGradient, trend,
   }, [value]);
 
   return (
-    <Card className="relative group overflow-hidden border border-slate-200 dark:border-white/5 hover:border-slate-300 dark:hover:border-white/20 transition-all duration-300">
+    <Card className="relative group overflow-hidden border border-slate-200 dark:border-white/5 hover:border-slate-300 dark:hover:border-gray-300 dark:border-white/20 transition-all duration-300">
       {/* Tooltip */}
       <div className="absolute -top-12 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 group-hover:-top-8 transition-all duration-300 z-10 pointer-events-none">
         <div className="bg-white dark:bg-white/10 backdrop-blur-xl text-slate-800 dark:text-white text-xs py-1 px-3 rounded-full whitespace-nowrap border border-slate-200 dark:border-white/20 shadow-xl">

@@ -4,7 +4,7 @@ import { Trophy, Clock, CheckCircle2 } from 'lucide-react';
 import { Card } from '../ui/Card';
 
 const mockLeaderboard = [
-  { id: 1, name: 'Alex Johnson', tasks: 24, hours: 45, badge: '🔥 Firefighter', avatarColor: 'from-orange-400 to-red-500' },
+  { id: 1, name: 'Jordan Lee', tasks: 24, hours: 45, badge: '🔥 Firefighter', avatarColor: 'from-orange-400 to-red-500' },
   { id: 2, name: 'Sarah Chen', tasks: 18, hours: 32, badge: '🏥 Medical Hero', avatarColor: 'from-blue-400 to-cyan-500' },
   { id: 3, name: 'Mike Ross', tasks: 15, hours: 28, badge: '📦 Logistics Master', avatarColor: 'from-purple-400 to-indigo-500' },
   { id: 4, name: 'Emma Wilson', tasks: 12, hours: 22, badge: '🤝 Community Hero', avatarColor: 'from-green-400 to-emerald-500' },
@@ -29,7 +29,7 @@ export function Leaderboard() {
               key={tab}
               onClick={() => setActiveTab(tab)}
               className={`flex-1 relative py-1.5 rounded-lg text-xs font-bold transition-colors ${
-                activeTab === tab ? 'text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 dark:text-white/40 hover:text-slate-800 dark:hover:text-white/80'
+                activeTab === tab ? 'text-slate-900 dark:text-white shadow-sm' : 'text-slate-500 dark:text-white/40 hover:text-slate-800 dark:hover:text-gray-700 dark:text-white/80'
               }`}
             >
               {activeTab === tab && (
@@ -77,7 +77,7 @@ export function Leaderboard() {
                 return (
                   <div 
                     key={user.id} 
-                    className={`flex items-center p-3 rounded-xl border transition-colors hover:bg-slate-50 dark:hover:bg-white/5 ${highlightClass} ${!isFirst && !isSecond && !isThird ? 'bg-slate-50 dark:bg-white/5 border-slate-100 dark:border-white/5' : ''}`}
+                    className={`flex items-center p-3 rounded-xl border transition-colors hover:bg-slate-50 dark:hover:bg-white shadow-sm dark:bg-white/5 ${highlightClass} ${!isFirst && !isSecond && !isThird ? 'bg-slate-50 dark:bg-white/5 border-slate-100 dark:border-white/5' : ''}`}
                   >
                     <div className="flex-shrink-0 mr-3 flex items-center">
                       {rankIcon}

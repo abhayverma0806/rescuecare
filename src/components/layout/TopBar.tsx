@@ -1,69 +1,61 @@
-import React, { useState } from 'react';
-import { Search, Bell, Moon, Sun } from 'lucide-react';
-import { mockUser, mockNotifications } from '../../mockData';
-import { useTheme } from '../../contexts/ThemeContext';
-import { NotificationPanel } from '../notifications/NotificationPanel';
+import { Search, Bell, Moon, Sun } from "lucide-react";
+import { useState } from "react";
+import { useTheme } from "../../contexts/ThemeContext";
+import { useAuth } from "../../contexts/AuthContext";
 
 export function TopBar() {
-  const { theme, toggleTheme } = useTheme();
-  const isDark = theme === 'dark';
-  const [isNotificationsOpen, setIsNotificationsOpen] = useState(false);
-
-  const unreadCount = mockNotifications.filter(n => !n.read).length;
+  const [searchOpen, setSearchOpen] = useState(false);
+  const { darkMode, toggleDarkMode } = useTheme();
+  const { user } = useAuth();
 
   return (
-    <header className="h-20 glass-card border-b border-slate-200 dark:border-white/10 px-8 flex items-center justify-between z-30 sticky top-0 bg-white/80 dark:bg-[#0F172A]/80 backdrop-blur-xl transition-colors duration-300">
-      {/* Search */}
-      <div className="flex-1 max-w-md hidden md:block relative group">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 dark:text-white/40 group-focus-within:text-primary-start transition-colors" size={18} />
-        <input 
-          type="text" 
-          placeholder="Search global tasks..." 
-          className="w-full bg-slate-100 dark:bg-white/5 border border-slate-200 dark:border-white/10 rounded-full pl-12 pr-4 py-2.5 text-sm text-slate-800 dark:text-white/90 focus:outline-none focus:ring-2 focus:ring-primary-start focus:bg-slate-50 dark:focus:bg-white/10 transition-all duration-300"
-        />
-      </div>
-
-      <div className="flex-1 md:hidden">
-        <h1 className="text-xl font-bold text-gradient">RescueCore</h1>
-      </div>
-
-      {/* Actions */}
-      <div className="flex items-center space-x-4">
-        <button 
-          onClick={toggleTheme}
-          className="w-10 h-10 rounded-full glass-card border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 dark:text-white/60 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-all focus:outline-none focus:ring-2 focus:ring-primary-start"
-          aria-label="Toggle theme"
-        >
-          {isDark ? <Sun size={18} /> : <Moon size={18} />}
-        </button>
-
+    <header className="fixed top-0 right-0 left-64 h-16 bg-white/80 dark:bg-white/5 backdrop-blur-xl border-b border-gray-200 dark:border-white/10 z-20">
+      <div className="flex items-center justify-between h-full px-6">
+        {/* Search */}
         <div className="relative">
-          <button 
-            id="tour-notifications"
-            onClick={(e) => { e.stopPropagation(); setIsNotificationsOpen(!isNotificationsOpen); }}
-            className="w-10 h-10 rounded-full glass-card border border-slate-200 dark:border-white/10 flex items-center justify-center text-slate-500 dark:text-white/60 hover:text-slate-800 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10 transition-all focus:outline-none focus:ring-2 focus:ring-primary-start"
-            aria-label="Notifications"
-          >
-            <Bell size={18} />
-          </button>
-          {unreadCount > 0 && (
-            <span className="absolute top-2 right-2.5 w-2 h-2 bg-red-500 rounded-full animate-pulse shadow-[0_0_10px_rgba(239,68,68,0.8)]"></span>
-          )}
+          <div className={`flex items-center transition-all duration-300 ${searchOpen ? "w-80" : "w-10"}`}>
+            <button
+              onClick={() => setSearchOpen(!searchOpen)}
+              className="p-2 rounded-lg text-gray-600 dark:text-white/60 hover:bg-gray-100 dark:hover:bg-white/10 transition-all"
+            >
+              <Search size={20} />
+            </button>
+            {searchOpen && (
+              <input
+                type="text"
+                placeholder="Search tasks, volunteers..."
+                className="ml-2 flex-1 bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/20 rounded-lg px-4 py-2 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-purple-500"
+                autoFocus
+              />
+            )}
+          </div>
         </div>
 
-        <div className="w-10 h-10 rounded-full border-2 border-primary-start flex items-center justify-center overflow-hidden ml-2">
-           <img 
-             src={`https://ui-avatars.com/api/?name=${encodeURIComponent(mockUser.name)}&background=random&color=fff`} 
-             alt="User Avatar" 
-             className="w-full h-full object-cover"
-           />
+        {/* Right Section */}
+        <div className="flex items-center gap-2">
+          {/* Notifications */}
+          <button className="relative p-2 rounded-lg text-gray-600 dark:text-white/60 hover:bg-gray-100 dark:hover:bg-white/10 transition-all">
+            <Bell size={20} />
+            <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
+          </button>
+
+          {/* Dark Mode Toggle */}
+          <button
+            onClick={toggleDarkMode}
+            className="p-2 rounded-lg text-gray-600 dark:text-white/60 hover:bg-gray-100 dark:hover:bg-white/10 transition-all"
+            aria-label="Toggle dark mode"
+          >
+            {darkMode ? <Sun size={20} /> : <Moon size={20} />}
+          </button>
+
+          {/* User Avatar */}
+          <div className="ml-2 w-8 h-8 rounded-full bg-gradient-to-r from-purple-500 to-indigo-500 flex items-center justify-center">
+            <span className="text-white text-sm font-semibold">
+              {user?.name?.charAt(0) || "A"}
+            </span>
+          </div>
         </div>
       </div>
-      
-      <NotificationPanel 
-        isOpen={isNotificationsOpen} 
-        onClose={() => setIsNotificationsOpen(false)} 
-      />
     </header>
   );
 }

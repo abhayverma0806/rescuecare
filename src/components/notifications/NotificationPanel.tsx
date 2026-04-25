@@ -53,7 +53,7 @@ export function NotificationPanel({ isOpen, onClose }: { isOpen: boolean; onClos
           <div className="flex items-center space-x-2">
             <h3 className="text-lg font-bold text-gradient">Notifications</h3>
             {unreadCount > 0 && (
-              <span className="bg-primary-start text-white text-xs font-bold px-2 py-0.5 rounded-full">
+              <span className="bg-primary-start text-gray-900 dark:text-white text-xs font-bold px-2 py-0.5 rounded-full">
                 {unreadCount}
               </span>
             )}
@@ -67,7 +67,7 @@ export function NotificationPanel({ isOpen, onClose }: { isOpen: boolean; onClos
           {mockNotifications.map((notification) => (
             <div 
               key={notification.id} 
-              className={`p-4 border-b border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white/5 transition-colors relative flex items-start space-x-3 group ${!notification.read ? 'bg-primary-start/5 dark:bg-primary-start/10' : ''}`}
+              className={`p-4 border-b border-slate-100 dark:border-white/5 hover:bg-slate-50 dark:hover:bg-white shadow-sm dark:bg-white/5 transition-colors relative flex items-start space-x-3 group ${!notification.read ? 'bg-primary-start/5 dark:bg-primary-start/10' : ''}`}
             >
               {!notification.read && (
                 <div className="absolute left-2 top-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-primary-start rounded-full shadow-[0_0_8px_rgba(99,102,241,0.8)]" />

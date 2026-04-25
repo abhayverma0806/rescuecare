@@ -62,11 +62,11 @@ export function TaskCard({ task, onAssign, onViewDetails }: any) {
       <p className="text-slate-600 dark:text-white/60 text-sm mb-4 line-clamp-2 flex-grow relative z-10">{task.description}</p>
 
       <div className="flex items-center space-x-3 mb-6 relative z-10">
-        <div className="flex items-center space-x-1 glass-card px-2 py-1 rounded-full text-xs text-white/80 border-white/5">
+        <div className="flex items-center space-x-1 glass-card px-2 py-1 rounded-full text-xs text-gray-700 dark:text-white/80 border-white/5">
           {getSkillIcon(task.skill)}
           <span>{task.skill}</span>
         </div>
-        <div className="flex items-center space-x-1 text-white/60 text-xs font-medium">
+        <div className="flex items-center space-x-1 text-gray-500 dark:text-white/60 text-xs font-medium">
           <MapPin size={14} />
           <span>{task.distance}</span>
         </div>

@@ -54,8 +54,8 @@ export function Tasks() {
               onClick={() => setFilter(f)}
               className={`px-4 py-2 rounded-xl text-sm font-medium whitespace-nowrap transition-all duration-300 ${
                 filter === f 
-                ? 'bg-gradient-to-r from-primary-start to-primary-end text-white shadow-lg' 
-                : 'glass-card text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/10'
+                ? 'bg-gradient-to-r from-primary-start to-primary-end text-gray-900 dark:text-white shadow-lg' 
+                : 'glass-card text-slate-600 dark:text-white/60 hover:text-slate-900 dark:hover:text-gray-900 dark:text-white hover:bg-slate-100 dark:hover:bg-gray-100 dark:bg-white/10'
               }`}
             >
               {f}
@@ -99,7 +99,7 @@ export function Tasks() {
         whileHover={{ scale: 1.05 }}
         whileTap={{ scale: 0.95 }}
         onClick={() => setCreateModalOpen(true)}
-        className="fixed bottom-8 right-8 w-14 h-14 bg-gradient-to-tr from-primary-start to-secondary-start rounded-full flex items-center justify-center text-white shadow-[0_0_30px_rgba(99,102,241,0.5)] hover:shadow-[0_0_50px_rgba(99,102,241,0.8)] transition-shadow z-40 group"
+        className="fixed bottom-8 right-8 w-14 h-14 bg-gradient-to-tr from-primary-start to-secondary-start rounded-full flex items-center justify-center text-gray-900 dark:text-white shadow-[0_0_30px_rgba(99,102,241,0.5)] hover:shadow-[0_0_50px_rgba(99,102,241,0.8)] transition-shadow z-40 group"
       >
         <span className="absolute inset-0 rounded-full animate-ping bg-primary-start opacity-40"></span>
         <Plus size={24} className="relative z-10 group-hover:rotate-90 transition-transform duration-300" />

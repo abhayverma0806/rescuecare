@@ -3,16 +3,17 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Camera, Pencil, Check, X, MapPin, Trash2, Key } from 'lucide-react';
 import toast from 'react-hot-toast';
 import { useAutoSave } from '../hooks/useAutoSave';
-import { mockUser } from '../mockData';
+import { useAuth } from '../contexts/AuthContext';
 import { Card } from '../components/ui/Card';
 import { Button } from '../components/ui/Button';
 
 export function Profile() {
+  const { user } = useAuth();
   const [activeTab, setActiveTab] = useState('Overview');
   const [isEditingName, setIsEditingName] = useState(false);
-  const [name, setName] = useState(mockUser.name);
-  const [skills, setSkills] = useState(mockUser.skills);
-  const [isAvailable, setIsAvailable] = useState(mockUser.isAvailable);
+  const [name, setName] = useState(user?.name || 'User');
+  const [skills, setSkills] = useState(user?.skills || []);
+  const [isAvailable, setIsAvailable] = useState(user?.isAvailable ?? true);
   const { value: bio, setValue: setBio, status: saveStatus } = useAutoSave('Passionate volunteer ready to help when disasters strike. Certified in advanced first aid and CPR.');
   
   const [currentPassword, setCurrentPassword] = useState('');
@@ -37,10 +38,10 @@ export function Profile() {
         <div className="absolute -bottom-16 left-8 md:left-12 flex items-end space-x-6 z-20">
           <div className="relative group/avatar cursor-pointer">
             <div className="w-32 h-32 rounded-full border-4 border-[#0F172A] bg-gradient-to-tr from-primary-start to-secondary-start p-[2px] shadow-2xl">
-              <div className="w-full h-full rounded-full bg-[#0F172A] flex items-center justify-center text-4xl font-bold text-white overflow-hidden relative">
+              <div className="w-full h-full rounded-full bg-[#0F172A] flex items-center justify-center text-4xl font-bold text-gray-900 dark:text-white overflow-hidden relative">
                 {name.charAt(0)}
                 <div className="absolute inset-0 bg-black/60 flex items-center justify-center opacity-0 group-hover/avatar:opacity-100 transition-opacity backdrop-blur-sm">
-                  <Camera className="text-white" size={24} />
+                  <Camera className="text-gray-900 dark:text-white" size={24} />
                 </div>
               </div>
             </div>
@@ -66,13 +67,13 @@ export function Profile() {
             ) : (
               <h1 className="text-3xl font-bold text-slate-900 dark:text-white flex items-center group/name">
                 {name}
-                <button onClick={() => setIsEditingName(true)} className="ml-3 opacity-0 group-hover/name:opacity-100 transition-opacity text-slate-400 dark:text-white/40 hover:text-slate-800 dark:hover:text-white">
+                <button onClick={() => setIsEditingName(true)} className="ml-3 opacity-0 group-hover/name:opacity-100 transition-opacity text-slate-400 dark:text-white/40 hover:text-slate-800 dark:hover:text-gray-900 dark:text-white">
                   <Pencil size={18} />
                 </button>
               </h1>
             )}
           </div>
-          <p className="text-slate-500 dark:text-white/60 mt-1">{mockUser.email} • Member since Jan 2026</p>
+          <p className="text-slate-500 dark:text-white/60 mt-1">{user?.email || 'email@example.com'} • Member since Jan 2026</p>
         </div>
       </div>
 
@@ -82,12 +83,12 @@ export function Profile() {
           <button
             key={tab}
             onClick={() => setActiveTab(tab)}
-            className={`relative px-6 py-2.5 rounded-xl text-sm font-medium transition-colors ${activeTab === tab ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-white/60 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-white/5'}`}
+            className={`relative px-6 py-2.5 rounded-xl text-sm font-medium transition-colors ${activeTab === tab ? 'text-slate-900 dark:text-white' : 'text-slate-500 dark:text-white/60 hover:text-slate-900 dark:hover:text-gray-900 dark:text-white hover:bg-slate-100 dark:hover:bg-white shadow-sm dark:bg-white/5'}`}
           >
             {activeTab === tab && (
               <motion.div
                 layoutId="profile-active-tab"
-                className="absolute inset-0 bg-white/10 border border-white/20 rounded-xl"
+                className="absolute inset-0 bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/20 rounded-xl"
                 initial={false}
                 transition={{ type: "spring", stiffness: 300, damping: 30 }}
               />
@@ -120,7 +121,7 @@ export function Profile() {
                       </div>
                     </div>
                     <textarea 
-                      className="w-full bg-transparent border-none text-white/80 focus:ring-0 resize-none min-h-[120px] placeholder-white/20 outline-none"
+                      className="w-full bg-transparent border-none text-gray-700 dark:text-white/80 focus:ring-0 resize-none min-h-[120px] placeholder-white/20 outline-none"
                       value={bio}
                       onChange={(e) => setBio(e.target.value)}
                       placeholder="Write a short bio about yourself..."
@@ -130,15 +131,15 @@ export function Profile() {
                   <div className="grid grid-cols-3 gap-4">
                     <Card className="text-center p-4">
                       <div className="text-2xl font-bold text-gradient mb-1">24</div>
-                      <div className="text-xs text-white/60 uppercase tracking-wider">Tasks Done</div>
+                      <div className="text-xs text-gray-500 dark:text-white/60 uppercase tracking-wider">Tasks Done</div>
                     </Card>
                     <Card className="text-center p-4">
                       <div className="text-2xl font-bold text-gradient-secondary mb-1">156</div>
-                      <div className="text-xs text-white/60 uppercase tracking-wider">Hours</div>
+                      <div className="text-xs text-gray-500 dark:text-white/60 uppercase tracking-wider">Hours</div>
                     </Card>
                     <Card className="text-center p-4">
                       <div className="text-2xl font-bold text-yellow-400 mb-1">4.8⭐</div>
-                      <div className="text-xs text-white/60 uppercase tracking-wider">Rating</div>
+                      <div className="text-xs text-gray-500 dark:text-white/60 uppercase tracking-wider">Rating</div>
                     </Card>
                   </div>
                 </div>
@@ -152,7 +153,7 @@ export function Profile() {
                     </div>
                     <button 
                       onClick={() => setIsAvailable(!isAvailable)}
-                      className={`relative w-14 h-8 rounded-full transition-colors duration-300 focus:outline-none ${isAvailable ? 'bg-green-500' : 'bg-white/10 border border-white/20'}`}
+                      className={`relative w-14 h-8 rounded-full transition-colors duration-300 focus:outline-none ${isAvailable ? 'bg-green-500' : 'bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/20'}`}
                     >
                       <motion.div 
                         className="absolute top-1 bottom-1 w-6 h-6 bg-white rounded-full shadow-md"
@@ -164,8 +165,8 @@ export function Profile() {
 
                   {/* Location Preview */}
                   <Card className="p-0 overflow-hidden">
-                    <div className="p-4 border-b border-white/10">
-                      <h3 className="text-lg font-bold text-white flex items-center"><MapPin size={18} className="mr-2 text-primary-start"/> Base Location</h3>
+                    <div className="p-4 border-b border-gray-200 dark:border-white/10">
+                      <h3 className="text-lg font-bold text-gray-900 dark:text-white flex items-center"><MapPin size={18} className="mr-2 text-primary-start"/> Base Location</h3>
                     </div>
                     <div className="h-48 w-full bg-[#0F172A] relative overflow-hidden">
                       <div className="absolute inset-0 opacity-40 bg-[url('https://cartodb-basemaps-a.global.ssl.fastly.net/dark_all/13/2411/3080.png')] bg-cover bg-center"></div>
@@ -187,11 +188,11 @@ export function Profile() {
                   </div>
                   <div className="flex flex-wrap gap-3">
                     {skills.map(skill => (
-                      <div key={skill} className="group relative bg-gradient-to-r from-primary-start/20 to-secondary-start/20 border border-white/10 px-4 py-2 rounded-full flex items-center space-x-2 transition-all hover:pr-10 overflow-hidden">
-                        <span className="text-white text-sm font-medium">{skill}</span>
+                      <div key={skill} className="group relative bg-gradient-to-r from-primary-start/20 to-secondary-start/20 border border-gray-200 dark:border-white/10 px-4 py-2 rounded-full flex items-center space-x-2 transition-all hover:pr-10 overflow-hidden">
+                        <span className="text-gray-900 dark:text-white text-sm font-medium">{skill}</span>
                         <button 
                           onClick={() => removeSkill(skill)}
-                          className="absolute right-2 opacity-0 group-hover:opacity-100 p-1 bg-white/10 hover:bg-red-500/50 rounded-full text-white transition-all"
+                          className="absolute right-2 opacity-0 group-hover:opacity-100 p-1 bg-gray-100 dark:bg-white/10 hover:bg-red-500/50 rounded-full text-gray-900 dark:text-white transition-all"
                         >
                           <X size={12} />
                         </button>
@@ -204,10 +205,10 @@ export function Profile() {
                   {skills.map((skill, i) => (
                     <Card key={`${skill}-slider`} className="p-6">
                       <div className="flex justify-between text-sm mb-4">
-                        <span className="font-bold text-white">{skill} Experience</span>
+                        <span className="font-bold text-gray-900 dark:text-white">{skill} Experience</span>
                         <span className="text-primary-start font-medium">{i === 0 ? 'Expert' : 'Intermediate'}</span>
                       </div>
-                      <div className="h-2 w-full bg-white/10 rounded-full overflow-hidden">
+                      <div className="h-2 w-full bg-gray-100 dark:bg-white/10 rounded-full overflow-hidden">
                         <motion.div 
                           initial={{ width: 0 }}
                           animate={{ width: i === 0 ? '90%' : '50%' }}
@@ -266,7 +267,7 @@ export function Profile() {
                           <p className="text-slate-900 dark:text-white font-medium">{pref}</p>
                           <p className="text-slate-500 dark:text-white/40 text-sm">Receive updates via {pref.split(' ')[0].toLowerCase()}</p>
                         </div>
-                        <button className={`relative w-12 h-6 rounded-full transition-colors duration-300 focus:outline-none ${i !== 1 ? 'bg-primary-start' : 'bg-white/10 border border-white/20'}`}>
+                        <button className={`relative w-12 h-6 rounded-full transition-colors duration-300 focus:outline-none ${i !== 1 ? 'bg-primary-start' : 'bg-gray-100 dark:bg-white/10 border border-gray-300 dark:border-white/20'}`}>
                           <div className={`absolute top-1 bottom-1 w-4 h-4 bg-white rounded-full shadow-md transition-all ${i !== 1 ? 'left-[26px]' : 'left-[4px]'}`} />
                         </button>
                       </div>
@@ -276,7 +277,7 @@ export function Profile() {
 
                 <Card className="border-red-500/30 bg-red-500/5">
                   <h3 className="text-lg font-bold text-red-400 mb-2">Danger Zone</h3>
-                  <p className="text-white/60 text-sm mb-6">Once you delete your account, there is no going back. Please be certain.</p>
+                  <p className="text-gray-500 dark:text-white/60 text-sm mb-6">Once you delete your account, there is no going back. Please be certain.</p>
                   <Button variant="glass" className="border-red-500/50 text-red-400 hover:bg-red-500/20 w-full md:w-auto">
                     <Trash2 size={16} className="inline mr-2 -mt-1" /> Delete Account
                   </Button>
